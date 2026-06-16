@@ -1,0 +1,31 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Stack para criar um bucket S3 com boas praticas de seguranca
+
+Resources:
+  BucketEstudosCloudFormation:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+      Tags:
+        - Key: Projeto
+          Value: Lab CloudFormation DIO
+        - Key: Ambiente
+          Value: Estudos
+
+Outputs:
+  BucketName:
+    Description: Nome do bucket criado
+    Value: !Ref BucketEstudosCloudFormation
+  BucketArn:
+    Description: ARN do bucket criado
+    Value: !GetAtt BucketEstudosCloudFormation.Arn
