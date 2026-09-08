@@ -1,134 +1,74 @@
-# Implementando uma Stack com AWS CloudFormation
+<div align="center">
 
-Este repositório foi criado para documentar meu aprendizado no desafio de AWS CloudFormation da DIO.
+# Infraestrutura com AWS CloudFormation
 
-Durante essa prática, consegui entender melhor como funciona a criação de recursos na AWS usando código, sem precisar configurar tudo manualmente pelo Console.
+Laboratório de **Infrastructure as Code (IaC)** para provisionar um bucket Amazon S3 com configurações de segurança e versionamento.
 
-## O que é o AWS CloudFormation
+![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
+![CloudFormation](https://img.shields.io/badge/CloudFormation-8A2BE2?style=flat-square&logo=amazonwebservices&logoColor=white)
+![YAML](https://img.shields.io/badge/YAML-CB171E?style=flat-square&logo=yaml&logoColor=white)
 
-O AWS CloudFormation é um serviço da AWS que permite criar e gerenciar recursos utilizando arquivos em YAML ou JSON.
+</div>
 
-Nesse arquivo, é possível informar quais recursos devem ser criados, quais configurações eles devem ter e como eles devem funcionar.
+## Objetivo
 
-Esse tipo de processo é conhecido como Infraestrutura como Código.
+Criar e validar uma stack do AWS CloudFormation a partir de um template YAML, substituindo configurações manuais por uma infraestrutura versionada, reproduzível e documentada.
 
-## Objetivo do desafio
+## Arquitetura
 
-O objetivo deste laboratório foi criar uma infraestrutura simples utilizando o AWS CloudFormation.
+~~~mermaid
+flowchart LR
+    A[template.yaml] --> B[AWS CloudFormation]
+    B --> C[Stack]
+    C --> D[Bucket Amazon S3]
+~~~
 
-Para realizar a prática, criei uma Stack contendo um bucket do Amazon S3.
+## Recursos configurados
 
-Além da criação do bucket, também configurei:
+- Bucket Amazon S3
+- Bloqueio de acesso público
+- Criptografia no armazenamento
+- Versionamento de objetos
+- Tags para identificação
+- Outputs com nome e ARN do bucket
 
-- Bloqueio de acesso público;
-- Criptografia do bucket;
-- Versionamento;
-- Tags para identificação;
-- Outputs com o nome e o ARN do bucket.
+O template utilizado está disponível em **[template.yaml](template.yaml)**.
 
-## Estrutura do repositório
+## Como a prática foi realizada
 
-```text
-aws-cloudformation-lab2/
-├── README.md
-├── template.yaml
-└── images/
-    ├── 01-stack-create-complete.jpg
-    ├── 02-bucket-s3-criado.jpg
-    └── 03-template-cloudformation.jpg
-```
+1. O recurso e suas propriedades foram descritos no arquivo YAML.
+2. O template foi enviado ao AWS CloudFormation.
+3. Uma stack foi criada para provisionar os recursos.
+4. Os eventos foram acompanhados até o status CREATE_COMPLETE.
+5. O bucket foi validado no console do Amazon S3.
 
-## Como realizei a prática
+## Nome gerado para o bucket
 
-Primeiro, criei um arquivo chamado `template.yaml`.
+Como não foi definido um nome fixo no template, o CloudFormation gerou automaticamente um identificador único. Esse comportamento evita conflitos, pois nomes de buckets S3 precisam ser exclusivos globalmente.
 
-Dentro desse arquivo, defini um bucket S3 e suas configurações.
-
-Depois, acessei o serviço AWS CloudFormation pelo Console da AWS e criei uma nova Stack utilizando esse template.
-
-Após enviar o arquivo, o CloudFormation iniciou a criação dos recursos automaticamente.
-
-Quando o processo foi finalizado, a Stack apresentou o status:
-
-```text
-CREATE_COMPLETE
-```
-
-Depois disso, acessei o Amazon S3 e confirmei que o bucket havia sido criado corretamente.
-
-## Nome do bucket
-
-Durante a prática, percebi que o nome do bucket ficou maior do que eu esperava:
-
-```text
-dio-cloudformation-lab-bucketestudoscloudformation-bru86pqctdhj
-```
-
-Isso aconteceu porque eu não defini um nome fixo para o bucket dentro do template.
-
-Nesse caso, o CloudFormation gerou o nome automaticamente utilizando:
-
-- O nome da Stack;
-- O nome lógico do recurso;
-- Uma sequência aleatória.
-
-Essa sequência ajuda a garantir que o nome do bucket seja único, já que os nomes dos buckets S3 não podem ser repetidos globalmente.
-
-No início achei o nome estranho, mas depois entendi que esse comportamento é normal.
-
-## Evidências da prática
+## Evidências
 
 ### Stack criada com sucesso
 
-Nesta imagem, é possível ver a Stack com o status `CREATE_COMPLETE`.
+![Stack criada](images/01-stack-create-complete.jpg)
 
-![Stack criada com sucesso](images/01-stack-create-complete.jpg)
+### Bucket provisionado
 
-### Bucket criado no Amazon S3
-
-Nesta imagem, aparece o bucket criado automaticamente pelo CloudFormation.
-
-![Bucket criado no S3](images/02-bucket-s3-criado.jpg)
+![Bucket S3](images/02-bucket-s3-criado.jpg)
 
 ### Template utilizado
 
-Nesta imagem, é possível visualizar o arquivo YAML utilizado para criar os recursos.
+![Template CloudFormation](images/03-template-cloudformation.jpg)
 
-![Template do CloudFormation](images/03-template-cloudformation.jpg)
+## Aprendizados
 
-## O que aprendi
-
-Durante esse desafio, consegui entender melhor alguns conceitos importantes.
-
-Aprendi que:
-
-- O template contém a definição dos recursos;
-- A Stack representa os recursos criados pelo CloudFormation;
-- O CloudFormation consegue criar, atualizar e excluir recursos;
-- O YAML é uma das formas de escrever os templates;
-- O status `CREATE_COMPLETE` indica que a criação foi concluída;
-- O nome do bucket pode ser gerado automaticamente;
-- O bucket S3 pode ter bloqueio público, criptografia e versionamento;
-- Os arquivos podem ser salvos no GitHub para reutilização e documentação.
-
-Também percebi que usar Infraestrutura como Código facilita muito a repetição de ambientes e reduz a necessidade de criar tudo manualmente.
+- Conceitos de Infrastructure as Code
+- Estrutura de templates YAML
+- Ciclo de vida de stacks no CloudFormation
+- Provisionamento reproduzível de recursos AWS
+- Segurança básica de buckets S3
+- Uso de outputs para consultar informações dos recursos
 
 ## CloudFormation e Terraform
 
-Durante as aulas, também consegui entender a diferença entre o CloudFormation e o Terraform.
-
-O CloudFormation é um serviço próprio da AWS e utiliza principalmente arquivos YAML ou JSON.
-
-Já o Terraform é uma ferramenta externa que pode funcionar com AWS, Azure, Google Cloud e outros serviços.
-
-As duas ferramentas trabalham com Infraestrutura como Código, mas o CloudFormation é mais integrado ao ambiente da AWS.
-
-## Conclusão
-
-Essa prática foi importante porque me ajudou a entender de forma mais clara como o CloudFormation funciona.
-
-Antes, eu pensava que seria apenas mais uma ferramenta de comandos, mas agora entendi que ele funciona a partir de templates que descrevem a infraestrutura.
-
-Também consegui acompanhar a criação da Stack, verificar os eventos, visualizar o template e confirmar a criação do bucket no S3.
-
-Foi uma prática simples, mas útil para entender melhor automação de infraestrutura na AWS.
+O CloudFormation é integrado ao ecossistema AWS e utiliza templates YAML ou JSON. O Terraform também trabalha com infraestrutura como código, mas oferece suporte a múltiplos provedores. Neste laboratório, o CloudFormation foi escolhido pela integração direta com os recursos da AWS.
